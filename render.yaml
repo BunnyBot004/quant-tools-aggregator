@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: quantify-gateway
+    runtime: java
+    region: oregon
+    plan: free
+    branch: main
+    rootDir: quantify-backend
+    buildCommand: ./mvnw clean package -DskipTests
+    startCommand: java -Dserver.port=$PORT -Dspring.profiles.active=prod -jar target/quantify-backend-0.0.1-SNAPSHOT.jar
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: QUANTO_BACKEND_URL
+        value: https://quanto-backend.onrender.com
+    healthCheckPath: /actuator/health
